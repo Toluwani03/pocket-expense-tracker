@@ -66,10 +66,10 @@ function App() {
   }
 
   return (
-    <div>
-      <p>Pocket Expense Tracker</p>
+    <div className='app-container'>
+      <p className='app-title'>Pocket Expense Tracker</p>
 
-      <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+      <select className='category-filter' value={filter} onChange={(e) => setFilter(e.target.value)}>
         <option value="All">All</option>
         <option value="Food">Food</option>
         <option value="Transport">Transport</option>

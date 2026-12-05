@@ -1,0 +1,147 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
+}
+
+.app-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  /* background-color: black */
+}
+
+.app-title {
+  font-size: 28px;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #1e293b;
+  text-transform: uppercase;
+}
+
+.category-filter {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 25px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.expense-form {
+  background-color: white;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.expense-form p {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.expense-form input,
+.expense-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+}
+
+.expense-form input:focus,
+.expense-form select:focus {
+  border-color: #2563eb;
+}
+
+.expense-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  /* transition: background-color 0.8s ease; */
+}
+
+.expense-form button:hover {
+  /* background-color: #1d4ed8; */
+  transform: translateY(-2px);
+}
+
+.expense-list {
+  margin-bottom: 30px;
+  /* background-color: white; */
+}
+
+.section-title {
+  font-size: 20px;
+  color: #1e293b;
+  /* margin-bottom: 15px; */
+  /* background-color: #1e293b; */
+}
+
+.expense-item {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.expense-item h3 {
+  margin-top: 0;
+  color: #1e293b;
+  font-size: 18px;
+}
+
+.expense-item p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.expense-item button {
+  padding: 8px 14px;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.expense-item button:hover {
+  background-color: #dc2626;
+  transform: translateY(-2px);
+}
+
+.summary {
+  background-color: #e0e7ff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.summary p {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1e3a8a;
+  margin: 8px 0;
+}

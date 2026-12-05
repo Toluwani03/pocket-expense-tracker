@@ -29,7 +29,7 @@ function ExpenseForm({ onAdd }) {
 
     return (
         <form onSubmit={handleSubmit}>
-            <div className="new-expense__controls">
+            <div className="expense-form">
                 <p>Expense Form</p>
 
                 {error && <p style={{color: 'red'}}>{error}</p>}

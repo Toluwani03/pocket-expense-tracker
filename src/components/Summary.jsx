@@ -3,7 +3,7 @@ function Summary({ expenses }) {
     const expenseCount = expenses.length;
 
     return (
-        <div>
+        <div className="summary">
             <p>Total Expenses: ₦{totalAmount.toFixed(2)}</p>
             <p>Number of Expenses: {expenseCount}</p>
         </div>
