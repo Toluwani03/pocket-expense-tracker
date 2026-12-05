@@ -4,9 +4,8 @@ import ExpenseForm from './components/ExpenseForm'
 import ExpenseList from './components/ExpenseList'
 import Summary from './components/Summary'
 
-function App() {
-
-  const [expenses, setExpenses] = useState(() => {
+function loadExpenses() {
+  try {
     const savedExpenses = JSON.parse(localStorage.getItem('expenses'));
     return savedExpenses || [
       {
@@ -15,7 +14,7 @@ function App() {
         amount: 294.67,
         category: 'Bills',
       },
-      
+
       {
         id: 2,
         title: 'New Desk (Wooden)',
@@ -23,6 +22,31 @@ function App() {
         category: 'Others',
       }
     ];
+  } catch (error) {
+    console.error('Error loading expenses from localStorage:', error);
+    return [
+      {
+        id: 1,
+        title: 'Car Insurance',
+        amount: 294.67,
+        category: 'Bills',
+      },
+
+      {
+        id: 2,
+        title: 'New Desk (Wooden)',
+        amount: 450,
+        category: 'Others',
+      }
+    ];
+  }
+}
+
+function App() {
+
+  const [expenses, setExpenses] = useState(() => {
+    return loadExpenses();
+      
   });
 
   useEffect(() => {
