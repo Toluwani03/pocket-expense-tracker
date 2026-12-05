@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import './App.css'
 import ExpenseForm from './components/ExpenseForm'
 import ExpenseList from './components/ExpenseList'
@@ -6,21 +6,28 @@ import Summary from './components/Summary'
 
 function App() {
 
-  const [expenses, setExpenses] = useState([
-    {
-      id: 1,
-      title: 'Car Insurance',
-      amount: 294.67,
-      category: 'Bills',
-    },
+  const [expenses, setExpenses] = useState(() => {
+    const savedExpenses = JSON.parse(localStorage.getItem('expenses'));
+    return savedExpenses || [
+      {
+        id: 1,
+        title: 'Car Insurance',
+        amount: 294.67,
+        category: 'Bills',
+      },
+      
+      {
+        id: 2,
+        title: 'New Desk (Wooden)',
+        amount: 450,
+        category: 'Others',
+      }
+    ];
+  });
 
-    {
-      id: 2,
-      title: 'New Desk (Wooden)',
-      amount: 450,
-      category: 'Others',
-    }
-  ])
+  useEffect(() => {
+    localStorage.setItem('expenses', JSON.stringify(expenses));
+  }, [expenses]);
 
   const [filter, setFilter] = useState('All');
 
