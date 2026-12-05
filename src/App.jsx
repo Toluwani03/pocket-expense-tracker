@@ -11,29 +11,44 @@ function App() {
       id: 1,
       title: 'Car Insurance',
       amount: 294.67,
-      category: 'Insurance',
+      category: 'Bills',
     },
 
     {
       id: 2,
       title: 'New Desk (Wooden)',
       amount: 450,
-      category: 'Furniture',
+      category: 'Others',
     }
   ])
+
+  const [filter, setFilter] = useState('All');
+
+  const filteredExpenses = filter === 'All' ? expenses : expenses.filter(expense => expense.category === filter);
 
   function addExpense(newExpense) {
     setExpenses([...expenses, newExpense])
   }
 
+  function deleteExpense(id) {
+    setExpenses(expenses.filter((expense) => expense.id !== id))
+  }
 
   return (
     <div>
       <p>Pocket Expense Tracker</p>
 
-      <ExpenseForm />
-      <ExpenseList expenses={expenses}/>
-      <Summary />
+      <select value={filter} onChange={(e) => setFilter(e.target.value)}>
+        <option value="All">All</option>
+        <option value="Food">Food</option>
+        <option value="Transport">Transport</option>
+        <option value="Bills">Bills</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <ExpenseForm onAdd={addExpense} />
+      <ExpenseList expenses={filteredExpenses} onDelete={deleteExpense} />
+      <Summary expenses={filteredExpenses} />
     </div>
   )
 }

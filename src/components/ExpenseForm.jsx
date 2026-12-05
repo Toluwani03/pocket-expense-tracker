@@ -1,6 +1,6 @@
 import {useState} from 'react'
 
-function ExpenseForm() {
+function ExpenseForm({ onAdd }) {
     const [title, setTitle] = useState('');
     const [amount, setAmount] = useState('');
     const [category, setCategory] = useState('');
@@ -13,6 +13,18 @@ function ExpenseForm() {
             return;
         }
         setError('');
+
+        const newExpense = {
+            id: Date.now(),
+            title,
+            amount: parseFloat(amount),
+            category,
+        };
+        onAdd(newExpense);
+
+        setTitle('');
+        setAmount('');
+        setCategory('');
     }
 
     return (
