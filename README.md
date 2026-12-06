@@ -60,6 +60,17 @@ Follow these instructions to run the project locally.
 
 5. Open the local URL displayed in your terminal to view the application.
 
+## Screenshots
+
+### App with expenses
+![App with expenses](./src/assets/expenses.png)
+
+### Filtered shots
+![Filtered shots](./src/assets/filtered.png)
+
+### App at phone width
+![App at phone width](./src/assets/phone.png)
+
 ## Project Structure
 
 ```text
